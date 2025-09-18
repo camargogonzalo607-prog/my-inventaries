@@ -1,0 +1,55 @@
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#registrarEntradaModal">
+  <i class="bi bi-clipboard-plus-fill"></i> Registrar Entrada
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="registrarEntradaModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Registrar Entrada</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form (ngSubmit)="onSubmit()" #registrarEntradaForm="ngForm">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="motivo" class="form-label">Motivo de Ingreso</label>
+            <select class="form-select" id="motivo" name="motivo" [(ngModel)]="motivo" required>
+              <option value="" disabled selected>Selecciona un motivo</option>
+              <option value="compra">Compra</option>
+              <option value="venta">Venta</option>
+              <option value="devolucion">Devolución</option>
+              <option value="ajuste">Ajuste de inventario</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tipo de movimiento</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipoMovimiento" id="entrada" value="entrada"
+                [(ngModel)]="tipoMovimiento">
+              <label class="form-check-label" for="entrada">Entrada a inventario</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipoMovimiento" id="salida" value="salida"
+                [(ngModel)]="tipoMovimiento">
+              <label class="form-check-label" for="salida">Salida de inventario</label>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input type="number" class="form-control" id="cantidad" name="cantidad" [(ngModel)]="cantidad"
+              placeholder="Cantidad" min="1" required>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

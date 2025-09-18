@@ -1,0 +1,36 @@
+<app-nav-bar></app-nav-bar>
+<span class="d-flex">
+  <div>
+    <app-menu-v></app-menu-v>
+  </div>
+  <div class="">
+    @if (rutaActual === 'home') {
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 mt-4">
+          <h2>Bienvenido a My Inventaries</h2>
+          <p class="lead">Tu solución integral para la gestión de inventarios.</p>
+          <hr>
+          <div class="card">
+            <div class="card-body">
+              <p>Utiliza el menú lateral para navegar por las diferentes secciones de la aplicación.</p>
+              <ul>
+                <li class="mb-2"><b>Panel de Usuarios:</b> Administra los usuarios de la plataforma (solo para administradores).</li>
+                <li class="mb-2"><b>Administrar Productos:</b> Añade, edita o elimina productos del inventario (solo para
+                  administradores).</li>
+                <li class="mb-2"><b>Manejar Stock:</b> Registra entradas y salidas de stock, y consulta el inventario actual (para
+                  administradores y personal).</li>
+                <li class="mb-2"><b>Ver Movimientos:</b> Revisa el historial de movimientos de stock (para administradores y
+                  personal).</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <p>Recuerda que las notificaciones en la barra superior te mantendrán informado sobre las actividades
+                recientes relacionadas con el inventario.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    <router-outlet></router-outlet>

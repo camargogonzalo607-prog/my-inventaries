@@ -1,0 +1,90 @@
+<nav class="navbar shadow-sm navbar-expand-lg sticky-top bg-body-tertiary">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div *ngIf="isLoggedIn()" class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav justify-content-center mx-auto">
+      </div>
+    </div>
+    <div class="nav justify-content-end">
+
+      <div class="nav-item link-dark mx-auto d-flex align-items-center gap-3 position-relative">
+        <!-- Panel de notificaciones -->
+        <div class="position-relative">
+          <button class="btn btn-link p-0 position-relative" (click)="togglePanel()" title="Notificaciones">
+            <i class="bi bi-bell" style="font-size: 1.5rem;"></i>
+            <span *ngIf="notificaciones.length > 0"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ notificaciones.length }}
+            </span>
+          </button>
+          <div *ngIf="mostrarPanel" class="dropdown-menu show p-2"
+            style="min-width: 300px; max-width: 350px; max-height: 400px; overflow-y: auto; right: 0; left: auto;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold">Notificaciones</span>
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2" (click)="limpiarNotificaciones()" [disabled]="notificaciones.length === 0" title="Limpiar notificaciones">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+            <div *ngIf="notificaciones.length === 0" class="text-center text-muted">Sin notificaciones</div>
+            <div *ngFor="let n of notificaciones">
+              <div class="border-bottom pb-2 mb-2">
+                <!-- Nuevo ingreso -->
+                <span *ngIf="n.tipo === 'nuevoIngreso'">
+                  <i class="bi bi-plus-circle text-primary"></i>
+                  Nuevo ingreso: <b>{{ n.data.producto.nombre || 'Producto' }}</b>
+                  <span class="text-muted small ms-2">por {{n.data.producto.cantidad}}</span>
+                </span>
+                <!-- Entrada de stock -->
+                <span *ngIf="n.tipo === 'entrada'">
+                  <i class="bi bi-box-arrow-in-down text-success"></i>
+                  Entrada: <b>{{ n.data.nombre || 'Producto' }}</b> (+{{ n.data.cantidad }})
+                  <span class="text-muted small ms-2">por {{ n.data.usuario }}</span>
+                </span>
+                <!-- Salida de stock -->
+                <span *ngIf="n.tipo === 'salida'">
+                  <i class="bi bi-box-arrow-in-up text-danger"></i>
+                  Salida: <b>{{ n.data.nombre || 'Producto' }}</b> (-{{ n.data.cantidad }})
+                  <span class="text-muted small ms-2">por {{ n.data.usuario }}</span>
+                </span>
+                <!-- Bajo stock -->
+                <span *ngIf="n.tipo === 'bajoStock'">
+                  <i class="bi bi-exclamation-triangle text-warning"></i>
+                  Bajo stock:
+                  <span *ngFor="let prod of n.data">
+                    <b>{{ prod.nombre }}</b> ({{ prod.cantidad }})<br>
+                  </span>
+                </span>
+                <!-- Otros tipos -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Usuario -->
+        <div class="position-relative">
+          <ng-container *ngIf="isLoggedIn(); else loginOption">
+            <button class="btn btn-link nav-link dropdown-toggle p-0" (click)="toggleUsuario()"
+              [attr.aria-expanded]="mostrarUsuario">
+              <i class="bi bi-person-circle"></i> {{ getNombreUsuario() }}
+            </button>
+            <ul *ngIf="mostrarUsuario" class="dropdown-menu show" style="right:0; left:auto;">
+              <li>
+                <a class="dropdown-item" (click)="logout(); mostrarUsuario=false" style="cursor:pointer;">
+                  <i class="bi bi-door-open-fill"></i> Salir
+                </a>
+              </li>
+            </ul>
+          </ng-container>
+          <ng-template #loginOption>
+            <a class="btn btn-outline-primary" routerLink="/login">
+              <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>

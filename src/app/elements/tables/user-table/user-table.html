@@ -1,0 +1,58 @@
+<div class="">
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="aplicarFiltro($event)" placeholder="Buscar usuario...">
+  </mat-form-field>
+  <table mat-table [dataSource]="dataSource"
+    class="mat-table mat-row:hover shadow-lg table-bordered  table-striped-columns" matSort>
+    <!-- Nombres Column -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Nombre Completo </th>
+      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <!-- Username Column -->
+    <ng-container matColumnDef="username">
+      <th mat-header-cell *matHeaderCellDef> Username </th>
+      <td mat-cell *matCellDef="let element"> {{element.username}} </td>
+    </ng-container>
+
+    <!-- Fecha de Nacimiento Column -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef> Email </th>
+      <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+    </ng-container>
+
+    <!-- Email Column -->
+    <ng-container matColumnDef="rol">
+      <th mat-header-cell *matHeaderCellDef> Rol </th>
+      <td mat-cell *matCellDef="let element"> {{element.rol}} </td>
+    </ng-container>
+
+    <!-- Acciones Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button color="primary" (click)="abrirModalEditar(element)" title="Editar">
+          <mat-icon color="bg-login">edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" title="Eliminar" (click)="confirmarEliminar(element)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+  <app-edit-user [item]="usuarioSeleccionado" (actualizar)="actualizarUsuario($event)"></app-edit-user>
+</div>
+
+
+
+<div *ngIf="!cargando && dataSource.data.length === 0">
+  No hay datos para mostrar.
+</div>
+

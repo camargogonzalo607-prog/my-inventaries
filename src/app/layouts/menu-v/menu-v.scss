@@ -1,0 +1,12 @@
+.menu-vertical {
+  min-width: 200px;
+  height: 100vh;
+  .nav-link {
+    color: #333;
+    &:hover, &.active {
+      background: #007bff;
+      color: #fff;
+      border-radius: 4px;
+    }
+  }
+}

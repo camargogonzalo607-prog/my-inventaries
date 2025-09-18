@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="row mt-4">
+    <div class="col-lg-12">
+      @for( item of stock; track $index) {
+      <h2>{{item.nombre}}</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="card mt-4">
+            <div class="card-body shadow-sm">
+              <h5 class="card-title mb-2">Detalles del Producto</h5>
+              <p class="card-text"><strong>Categoría:</strong> {{stock[0]?.categoria}}</p>
+              <p class="card-text"><strong>Cantidad en Stock:</strong> {{stock[0]?.cantidad}}</p>
+              <p class="card-text"><strong>Precio:</strong> {{stock[0]?.precio}}</p>
+              <div class="row">
+                <div class="col-lg-4">
+                   <app-registrar-entrada [productoId]="stock[0]?.id" [nombre]="stock[0]?.nombre"  [cantidadActual]="stock[0]?.cantidad"></app-registrar-entrada>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-5">
+        <div class="col-lg-12">
+          <h2>Movimientos (entradas/salidas)</h2>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-lg-12">
+          <app-stock-table [productoId]="stock[0]?.id"></app-stock-table>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
